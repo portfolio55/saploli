@@ -1,0 +1,30 @@
+[
+  {
+    "content": "Backend admin (Phase A) - complete & tested 100%",
+    "status": "completed"
+  },
+  {
+    "content": "Frontend admin (Phase A) - complete & tested 100%",
+    "status": "completed"
+  },
+  {
+    "content": "Phase B backend: promo in quote/order + validate-promo endpoint + usage increment",
+    "status": "completed"
+  },
+  {
+    "content": "Phase B frontend: promo input in checkout + discount line",
+    "status": "completed"
+  },
+  {
+    "content": "Phase B: free-shipping announcement bar from settings",
+    "status": "completed"
+  },
+  {
+    "content": "Phase B: cross-sell 'Souvent achetés ensemble' on PDP + translations (5 langs)",
+    "status": "completed"
+  },
+  {
+    "content": "Test Phase B with testing_agent_v3 (promo order, FBT add-to-cart, announcement)",
+    "status": "in_progress"
+  }
+]

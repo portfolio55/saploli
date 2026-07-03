@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 42 56% 96%;
+        --foreground: 24 18% 14%;
+        --card: 0 0% 100%;
+        --card-foreground: 24 18% 14%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 24 18% 14%;
+
+        --primary: 14 56% 50%;
+        --primary-foreground: 0 0% 100%;
+
+        --secondary: 38 33% 90%;
+        --secondary-foreground: 24 18% 14%;
+
+        --muted: 38 33% 92%;
+        --muted-foreground: 24 10% 40%;
+
+        --accent: 78 34% 86%;
+        --accent-foreground: 24 18% 14%;
+
+        --destructive: 4 74% 42%;
+        --destructive-foreground: 0 0% 100%;
+
+        --border: 34 22% 84%;
+        --input: 34 22% 84%;
+        --ring: 14 56% 50%;
+
+        --radius: 0.75rem;
+
+        /* brand tokens */
+        --brand-sand: 42 56% 96%;
+        --brand-paper: 45 100% 98%;
+        --brand-stone: 36 24% 87%;
+        --brand-charcoal: 24 18% 14%;
+        --brand-terracotta: 14 56% 50%;
+        --brand-terracotta-dark: 13 55% 43%;
+        --brand-olive: 68 35% 36%;
+        --brand-citrus: 43 78% 47%;
+        --brand-sea: 176 58% 30%;
+        --brand-wine: 349 55% 27%;
+
+        --shadow-soft: 0 10px 30px rgba(31, 27, 24, 0.08);
+        --shadow-card: 0 8px 20px rgba(31, 27, 24, 0.06);
+        --shadow-float: 0 18px 50px rgba(31, 27, 24, 0.12);
+
+        --container-max: 1280px;
+
+        --chart-1: 14 56% 50%;
+        --chart-2: 68 35% 36%;
+        --chart-3: 43 78% 47%;
+        --chart-4: 176 58% 30%;
+        --chart-5: 349 55% 27%;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        margin: 0;
+        font-family: 'Figtree', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, .font-display, [data-font="display"] {
+        font-family: 'Gloock', ui-serif, Georgia, serif;
+        font-weight: 400;
+    }
+    ::selection {
+        background: rgba(198, 90, 58, 0.22);
+    }
+}
+
+@layer utilities {
+    .container-max {
+        margin-left: auto;
+        margin-right: auto;
+        max-width: var(--container-max);
+    }
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+
+/* subtle grain overlay */
+.bg-grain {
+    position: relative;
+}
+.bg-grain::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="160" height="160" filter="url(%23n)" opacity="0.06"/></svg>');
+    mix-blend-mode: multiply;
+    opacity: 0.4;
+    z-index: 0;
+}
+
+.hero-wash {
+    background-image:
+        radial-gradient(900px 420px at 12% -10%, rgba(198, 90, 58, 0.12), transparent 60%),
+        radial-gradient(800px 500px at 100% 0%, rgba(214, 162, 26, 0.12), transparent 55%),
+        linear-gradient(180deg, hsl(var(--brand-sand)), hsl(var(--brand-paper)));
+}
+
+.maiolica-divider {
+    height: 6px;
+    width: 100%;
+    background-image: repeating-linear-gradient(135deg,
+        hsl(var(--brand-terracotta)) 0 10px,
+        hsl(var(--brand-citrus)) 10px 20px,
+        hsl(var(--brand-sea)) 20px 30px,
+        hsl(var(--brand-olive)) 30px 40px);
+    opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin: inherit;
+        padding: inherit;
+        gap: inherit;
+    }
+}
